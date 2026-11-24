@@ -206,7 +206,18 @@ cp .env.example .env              # VITE_API_URL = endereço da API
 npm install
 npm run dev                       # http://localhost:5173 (com a API no ar)
 npm run build                     # gera frontend/dist
+npm test                          # 30 testes de interface e acessibilidade (Vitest + Testing Library + axe-core)
 ```
+
+Decisões de design e usabilidade do front:
+
+- **Estado normal calmo, cor forte só no anormal** (ISA-101 para telas industriais): o sensor normal tem fundo neutro e selo verde; atenção e crítico têm fundo colorido, e o crítico pulsa (sem animação para quem pede movimento reduzido).
+- **Status nunca só pela cor**: selo com ícone e texto (✓ Normal, ! Atenção, ▲ Crítico); o aviso do modelo é roxo (◆), para não ser confundido com atenção.
+- **Cartão clicável** abre o detalhe do sensor; o nome do sensor no alerta também. Filtro "Só com problema" ordena por gravidade.
+- **Tempo relativo** ("há 3 min") com o horário exato ao passar o mouse; leitura com mais de 5 min aparece como "Sem leitura recente".
+- **Estados claros**: esqueleto ao carregar, erro com botão "Tentar agora" e detalhe técnico recolhido, dados antigos esmaecidos quando a API cai, confirmação ao reconhecer um alerta (e o botão não aceita clique duplo).
+- **Acessibilidade (WCAG 2.1 AA)**: contraste medido nos dois temas (mínimo 6,25:1), foco visível, link "Pular para o conteúdo", rótulos curtos para leitor de tela nos cartões, gráfico com resumo textual e legenda, números em formato brasileiro.
+- **Celular**: topo e indicadores compactos (o primeiro sensor aparece 40% mais acima), sem rolagem lateral.
 
 Publicação na Vercel: importar o repositório, **Root Directory = `frontend`**, preset Vite, e definir a variável `VITE_API_URL` com o endereço **HTTPS** público da API (a Vercel é HTTPS; `localhost` não funciona). Na API, incluir `https://projetoaplicado2.vercel.app` em `CORS_ORIGINS` e, para aceitar também os links de preview, `CORS_ORIGIN_REGEX=https://projetoaplicado2.*\.vercel\.app`. Atenção: `*.db` e `modelos_treinados/` não são versionados; onde a API for hospedada é preciso rodar `python mock/simulator.py` e `python -m services.modelo` antes de subir.
 

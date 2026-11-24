@@ -486,6 +486,55 @@
 
 ---
 
+### Sprint 3 / Redesenho do front web com foco em usabilidade e testes (24/11/2026)
+
+**1. Contexto e Objetivo da Tarefa**
+
+* Estilizar o front React (`frontend/`) com boas práticas de design e usabilidade e criar testes automatizados para ele, que não tinha nenhum.
+
+**2. Principais Prompts e Contexto Fornecido**
+
+* **Prompt 1 (Claude Code):** "seja um expert de design e testes e estilize a interface com boas práticas e considerando melhorias na usabilidade".
+* **Contexto adicional:** o front React enviado pelo Iran em 05/11, a API local com o simulador enviando leituras e o painel Streamlit como referência.
+
+**3. Avaliação da Resposta Gerada**
+
+* **Avaliação heurística antes de mudar** (Nielsen, WCAG 2.1 e ISA-101), com 10 problemas, entre eles:
+  * todos os cartões normais em verde saturado (o crítico não se destacava);
+  * cartões não clicáveis (o detalhe dependia de um seletor no fim da página);
+  * "Reconhecer" sem retorno e aceitando clique duplo;
+  * abas sem teclado e sem foco visível;
+  * horários só absolutos;
+  * gráfico sem legenda;
+  * números no formato americano.
+* **O que foi feito:**
+  * tokens de design para os dois temas, com cor forte só no anormal;
+  * cartões clicáveis com barra de RMS nas faixas da norma;
+  * indicadores no topo, alertas numa coluna lateral fixa e filtro "Só com problema";
+  * tempo relativo e aviso de "Sem leitura recente";
+  * esqueleto de carregamento, erro com "Tentar agora" e confirmação ao reconhecer;
+  * gráfico com legenda e resumo para leitor de tela.
+* **Testes:** 30 testes com Vitest, Testing Library e axe-core, cobrindo:
+  * formatação e regras de exibição;
+  * carregamento, erro, queda da API, filtro e detalhe;
+  * teclado, reconhecer (sem clique duplo e com falha) e tema;
+  * auditoria WCAG 2.1 A/AA sem violações.
+* **Falhas encontradas ao conferir no navegador** (e corrigidas):
+  * último horário do eixo do gráfico sobreposto ao rótulo "UTC";
+  * rótulos dos limiares cobertos pelos pontos;
+  * nome acessível do cartão longo demais (todo o texto do cartão), apontado pelos próprios testes;
+  * mensagem técnica crua ("Failed to fetch") no painel de alertas com a API fora do ar;
+  * topo e indicadores ocupando quase a tela inteira no celular (primeiro sensor a 603 px; passou a 360 px).
+* **Contraste medido no navegador:** todos os pares principais acima de 6,25:1 nos dois temas (o AA exige 4,5:1).
+* **Bloqueio:** a tentativa de injetar o axe-core por CDN na página foi barrada; a auditoria passou a rodar dentro dos testes, com o pacote instalado como dependência de desenvolvimento.
+
+**4. Intervenção Humana e Refatoração**
+
+* [EQUIPE: validar o novo visual com quem vai usar o painel e repetir o teste de usabilidade, se houver]
+* [EQUIPE: o endereço da Vercel mostra uma página com dados fixos, diferente deste front; decidir qual publicar]
+
+---
+
 ## 3. Síntese Crítica de Encerramento (Preenchida na Semana 13)
 
 * **Onde a IA mais acelerou a entrega:** [preencher na Semana 13]
