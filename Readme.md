@@ -93,6 +93,8 @@ Cada linha de `leituras_brutas` representa **uma janela de vibração já reduzi
 ├── requirements.txt           # dependências da API e do ML
 ├── .env.example               # modelo de configuração (copiar para .env)
 ├── .gitignore
+├── Dockerfile                 # imagem da API (usa o iniciar.sh)
+├── docker-compose.yml         # API + painel Streamlit + front web com um comando
 ├── src/                       # API FastAPI
 │   ├── main.py                # cria o app, inicializa o banco e registra as rotas
 │   ├── schemas.py             # validação da entrada (Pydantic): tipos e limites operacionais
@@ -130,6 +132,24 @@ Cada linha de `leituras_brutas` representa **uma janela de vibração já reduzi
 ---
 
 ## Como Rodar
+
+### Com Docker (um comando)
+
+Com o Docker instalado, na raiz do projeto:
+
+```bash
+docker compose up --build
+```
+
+| Serviço | Endereço |
+|---|---|
+| API e documentação interativa | http://localhost:8000/docs |
+| Painel Streamlit | http://localhost:8501 |
+| Front web (React) | http://localhost:8080 |
+
+Na primeira subida, a API gera os dados simulados e treina o modelo (cerca de 1 minuto) e depois mantém um simulador enviando leituras novas; os painéis esperam a API ficar saudável para subir. O banco e o modelo ficam em volumes (`dados` e `modelo`) e sobrevivem a reinícios. Para parar: `docker compose down`; para recomeçar do zero, apagando banco e modelo: `docker compose down -v`. Variáveis do simulador (`SIMULAR`, `SIM_INTERVALO`, `SIM_ANOMALIAS`) ficam no `docker-compose.yml`.
+
+### Sem Docker (passo a passo)
 
 **Pré-requisito:** Python 3.10 ou mais novo, com `pip` (o código usa anotações como `str | None`). No Windows, clone numa pasta de caminho curto (ex.: `Downloads`): caminhos longos passam do limite de 260 caracteres e quebram a criação do `venv`.
 

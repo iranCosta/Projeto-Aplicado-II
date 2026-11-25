@@ -1,0 +1,51 @@
+# Sobe o sistema inteiro com um comando:  docker compose up --build
+#   API (com simulador)  http://localhost:8000/docs
+#   Painel Streamlit     http://localhost:8501
+#   Front web (React)    http://localhost:8080
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: "8000"
+      SIMULAR: "1"            # um simulador envia leituras novas pela API (0 = só os dados iniciais)
+      SIM_INTERVALO: "5"
+      SIM_ANOMALIAS: "0.15"
+      CORS_ORIGINS: "http://localhost:8080,http://localhost:8501"
+    volumes:
+      - dados:/app/mock/data               # banco SQLite
+      - modelo:/app/modelos_treinados      # Isolation Forest treinado
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile
+    ports:
+      - "8501:8501"
+    environment:
+      API_URL: "http://api:8000"           # dentro da rede do compose, a API se chama "api"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: "http://localhost:8000"   # o navegador acessa a API pela porta publicada
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  dados:
+  modelo:

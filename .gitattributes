@@ -1,0 +1,2 @@
+# scripts de shell sempre com quebra de linha Unix (o bash do Linux/Docker não aceita CRLF)
+*.sh text eol=lf

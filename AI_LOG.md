@@ -3,6 +3,10 @@
 * **Projeto:** Sistema Inteligente de Diagnóstico Preditivo de Falhas Mecânicas (ArcelorMittal / Tuper)
 * **Equipe:** Ederlane Ciribelle Silva Fernandes, Iran Andrei da Costa, Paulo Ricardo Wosniak Soares
 * **Repositório:** https://github.com/iranCosta/Projeto-Aplicado-II
+* **Participação (registrada em 25/11/2026):**
+  * **Ederlane:** regra testada, API com validação, painel Streamlit, Isolation Forest, alertas, integração ponta a ponta, redesenho do front web, testes, Docker e este AI_LOG.
+  * **Iran:** estrutura inicial do repositório e da API, simulador e dados (Aula 03), front web em React, publicação no Render e na Vercel e a auditoria do projeto.
+  * **Paulo:** segundo a equipe, não participou do desenvolvimento registrado neste repositório.
 
 > Trechos marcados com **[EQUIPE: ...]** ainda precisam ser preenchidos pelos integrantes.
 >
@@ -13,9 +17,10 @@
 ## 1. Ferramental Utilizado
 
 * **Modelos / Plataformas:**
-  * Claude (Anthropic): simulador e dados (Aula 03). [EQUIPE: versão do modelo e quem usou]
-  * ChatGPT (OpenAI): usado pela equipe fora do Claude Code, entre a Semana 02 e a Aula 05. [EQUIPE: versão, quem usou e em quais aulas]
-  * Claude Opus 5.5 no Claude Code (app desktop), sessão da Ederlane: testes da regra (Aula 05), API com validação (Aula 06), painel (Aula 07), Isolation Forest, alertas e integração ponta a ponta (Aula 08).
+  * Claude (Anthropic): simulador e dados (Aula 03), material enviado ao repositório pelo Iran em 01/10/2026. Versão do modelo não registrada na época.
+  * ChatGPT (OpenAI): usado pela Ederlane fora do Claude Code, entre a Semana 02 e a Aula 05. Versão não registrada na época.
+  * Claude Opus 5.5 no Claude Code (app desktop), sessão da Ederlane: testes da regra (Aula 05), API com validação (Aula 06), painel (Aula 07), Isolation Forest, alertas, integração ponta a ponta (Aula 08), redesenho do front web e Docker.
+  * Claude (Anthropic): front web em React e publicação no Render (commits de 05/11/2026 com o autor "Claude", enviados junto com as entregas do Iran). Versão não registrada.
 * **Assistentes de IDE:** nenhum.
 
 ---
@@ -535,8 +540,53 @@
 
 ---
 
-## 3. Síntese Crítica de Encerramento (Preenchida na Semana 13)
+### Sprint 3 / Conteinerização com Docker (25/11/2026)
 
-* **Onde a IA mais acelerou a entrega:** [preencher na Semana 13]
-* **Onde a IA mais atrapalhou ou gerou retrabalho:** [preencher na Semana 13]
-* **Lições aprendidas de engenharia de software:** [preencher na Semana 13]
+**1. Contexto e Objetivo da Tarefa**
+
+* Atender à observação da equipe docente: subir API, banco e painéis com um único comando.
+
+**2. Principais Prompts e Contexto Fornecido**
+
+* **Prompt 1 (Claude Code):** o feedback da equipe docente colado no chat, com o item "ainda não tem um Dockerfile ou docker-compose.yml para orquestrar API, Banco e Dashboard com um único comando".
+
+**3. Avaliação da Resposta Gerada**
+
+* **O que foi feito:**
+  * `Dockerfile` da API: reaproveita o `iniciar.sh` do Render (gera os dados, treina o modelo na primeira subida e mantém o simulador enviando leituras).
+  * `dashboard/Dockerfile` (Streamlit) e `frontend/Dockerfile` (build do Vite servido pelo nginx).
+  * `docker-compose.yml` com os três serviços, volumes para o banco e o modelo, verificação de saúde da API e o CORS liberado para os painéis.
+* **Conferência:** o conteúdo de cada imagem foi reproduzido numa pasta separada, só com os arquivos que cada `Dockerfile` copia, rodando os mesmos comandos:
+  * a API gerou os dados, treinou o modelo, subiu e o simulador interno passou a enviar leituras;
+  * o painel Streamlit leu a API pelo `API_URL`;
+  * o front compilou a partir do `package-lock.json` com o endereço da API embutido.
+
+  A sintaxe do `docker-compose.yml` também foi validada.
+* **Falha encontrada e corrigida:** no Windows, o Git converte o `iniciar.sh` para quebras de linha CRLF, e o `bash` do Linux não roda o script assim. Foi criado um `.gitattributes` que mantém os `.sh` com quebra de linha Unix, e o `Dockerfile` remove o CR por garantia.
+
+**4. Intervenção Humana e Refatoração**
+
+* Decisão da equipe: incluir o Docker no escopo, como sugerido no feedback.
+
+---
+
+## 3. Síntese Crítica de Encerramento
+
+> **Rascunho** escrito em 25/11/2026 a partir dos fatos registrados neste log. A equipe deve revisar, corrigir e reescrever com as próprias palavras antes da entrega final.
+
+* **Onde a IA mais acelerou a entrega:**
+  * **Estrutura e código repetitivo:** API em camadas, simulador com cinco tipos de falha, esquemas de validação, Dockerfiles e configuração de publicação saíram em minutos.
+  * **Testes:** a IA escreveu e manteve 77 testes do backend e 30 do front, que pegaram erros reais, como o índice repetido em `pontuar()` e o nome acessível longo demais nos cartões.
+  * **Diagnóstico:** problemas como a conexão SQLite travando no Windows, a lentidão do `localhost` (IPv6) e o fuso do gráfico foram identificados e medidos rapidamente.
+* **Onde a IA mais atrapalhou ou gerou retrabalho:**
+  * **Validações esquecidas:** o primeiro schema da API aceitava o status vindo do cliente, texto livre no horário e NaN.
+  * **Resultado otimista:** o primeiro experimento do modelo avaliava nos mesmos dados do treino.
+  * **Problemas que só aparecem rodando de verdade:** a latência do `localhost`, o fuso do gráfico, o efeito da semente no modelo, a mensagem técnica crua no painel e as quebras de linha do Windows no Docker. Nenhum foi pego pelos testes automáticos.
+  * **Prompts não guardados:** os prompts das primeiras aulas não foram salvos e precisaram ser reconstruídos.
+* **Lições aprendidas de engenharia de software:**
+  * **Testar e olhar a tela se complementam:** os testes pegaram erros de lógica; a demonstração ao vivo e a conferência visual pegaram os de integração e de usabilidade.
+  * **Validar no servidor e nunca confiar no cliente:** o status passou a ser calculado pela API.
+  * **Avaliar o modelo em dados que ele não viu**, com divisão temporal e sem vazamento do gabarito.
+  * **Separar a regra determinística do modelo estatístico:** a regra decide o semáforo e os alertas (precisão 1,0), e o modelo avisa cedo (recall 0,94, mas cerca de 1 em cada 4 avisos é falso).
+  * **Reprodutibilidade:** semente fixa, validação a partir de um clone limpo, versões mínimas no `requirements.txt` e o Docker.
+  * **Registrar o uso da IA na hora**, incluindo o prompt, porque reconstruir depois é pior.

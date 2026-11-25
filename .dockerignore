@@ -1,0 +1,14 @@
+venv/
+.venv/
+.env
+.git/
+.claude/
+**/__pycache__/
+*.pyc
+*.db
+modelos_treinados/
+frontend/node_modules/
+frontend/dist/
+mock/data/leituras_brutas.json
+mock/data/leituras_brutas.csv
+Auditoria.zip
