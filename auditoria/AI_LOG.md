@@ -46,7 +46,7 @@
 * **Falhas, alucinações ou exageros:**
   * O primeiro escopo (README de 24/09) falava em painel "em tempo real" e "análises estatísticas avançadas", o que não é viável sem conexão com a planta.
   * A camada de visualização ficou indefinida ("Streamlit / Dash / Framework Web").
-  * [EQUIPE: outras sugestões que não fizeram sentido]
+ 
 
 **4. Intervenção Humana e Refatoração**
 
@@ -61,7 +61,7 @@
   * Backend em FastAPI + SQLite.
   * Detecção combinando regra por limiar (ISO 10816 adaptada) e Isolation Forest.
   * Dashboard em Streamlit consumindo a API.
-  * [EQUIPE: confirmar e justificar a decisão com as palavras de vocês]
+  
 
 ---
 
@@ -132,7 +132,7 @@
   * Consultas SQL parametrizadas.
 * **Falhas, alucinações ou código quebrado:**
   * O schema inicial de `POST /api/dados` aceitava `status_alerta` enviado pelo cliente e `timestamp` como texto livre. Isso foi corrigido na Aula 06. [EQUIPE: confirmar que esse trecho foi gerado pela IA]
-  * [EQUIPE: outros erros da IA nesta etapa]
+  
 
 **4. Intervenção Humana e Refatoração**
 
@@ -144,7 +144,6 @@
 * Renomeação de `.gitignore.txt` para `.gitignore`.
 * Remoção dos `.pyc` do controle de versão.
 * `vibracao.db` e os `.pyc` de `services/` deixaram de ser versionados na Aula 05 (commit `4d36672`).
-* [EQUIPE: outros ajustes manuais]
 
 ---
 
@@ -180,8 +179,6 @@
 * `python -m services.regras`: demonstração com os 3 cenários (perfeito, crítico, erro de entrada).
 * `services/test_regras.py`: 14 testes (cada status, limites exatos, prioridade do crítico, função pura, entradas inválidas).
 * Correção da conexão em `leitor_dados.py` com `contextlib.closing`.
-* [EQUIPE: ajustes matemáticos ou de regra feitos por vocês na versão original — ex.: escolha dos limiares, ordem crítico → atenção]
-
 ---
 
 ### Sprint 2 / Aula 06 — Exposição de endpoints e validação de payloads (01/11/2026)
@@ -279,7 +276,6 @@
 * Limite de `/api/diagnosticos` ampliado para 500.
 * README orienta usar `--recriar` no modo stream para evitar o salto no gráfico.
 * As duas leituras de teste enviadas para conferir as cores foram apagadas do banco local.
-* [EQUIPE: ajustes de estilo ou usabilidade feitos por vocês depois de ver o painel — ex.: tamanho de fonte num monitor real, ordem dos cartões]
 * O "diagnóstico emitido pelo modelo preditivo" pedido para o Projeto 1 foi adicionado na etapa seguinte (Isolation Forest).
 
 ---
