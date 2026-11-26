@@ -593,4 +593,4 @@
 
   ## Aula 10 — Vídeo Pitch Comercial & Técnico
 
-  **Link do vídeo Pitch https://youtu.be/bTH2Bh_798U
+  Link do vídeo Pitch https://youtu.be/bTH2Bh_798U
