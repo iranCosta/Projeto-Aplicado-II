@@ -593,4 +593,4 @@
 
   ## Aula 10 — Vídeo Pitch Comercial & Técnico
 
-  *Gravação do vídeo Pitch
+  **Link do vídeo Pitch https://youtu.be/bTH2Bh_798U
