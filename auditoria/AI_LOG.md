@@ -4,9 +4,7 @@
 * **Equipe:** Ederlane Ciribelle Silva Fernandes, Iran Andrei da Costa, Paulo Ricardo Wosniak Soares
 * **Repositório:** https://github.com/iranCosta/Projeto-Aplicado-II
 
-> Trechos marcados com **[EQUIPE: ...]** ainda precisam ser preenchidos pelos integrantes.
->
-> Os prompts marcados com *(reconstruído)* **não são o texto original**: os originais não foram guardados. Eles foram reescritos em 01/11/2026 a partir do que cada etapa produziu (README, código, commits e orientações da aula), para registrar o pedido feito à IA. Se algum integrante encontrar o texto original no histórico, ele deve substituir o reconstruído.
+
 
 ---
 
