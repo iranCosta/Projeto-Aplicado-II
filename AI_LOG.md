@@ -590,3 +590,7 @@
   * **Separar a regra determinística do modelo estatístico:** a regra decide o semáforo e os alertas (precisão 1,0), e o modelo avisa cedo (recall 0,94, mas cerca de 1 em cada 4 avisos é falso).
   * **Reprodutibilidade:** semente fixa, validação a partir de um clone limpo, versões mínimas no `requirements.txt` e o Docker.
   * **Registrar o uso da IA na hora**, incluindo o prompt, porque reconstruir depois é pior.
+
+  ## Aula 10 — Vídeo Pitch Comercial & Técnico
+
+  Link do vídeo Pitch https://youtu.be/bTH2Bh_798U
