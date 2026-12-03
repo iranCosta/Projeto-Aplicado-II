@@ -1,6 +1,6 @@
 // Cliente HTTP da API. O front só lê dados por aqui.
 export const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
-const TIMEOUT_MS = 6000;
+const TIMEOUT_MS = 60000; // 60 s: tolera o "cold start" do Render (plano gratuito)
 
 export class ApiIndisponivel extends Error {}
 
